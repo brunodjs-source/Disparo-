@@ -12,6 +12,7 @@ Situação em 31/12/2026: proposta. Nenhum modelo foi aprovado e nada foi public
 | `fonte` | código que monta as peças, como registro do processo. Ele usa caminhos da máquina em que as peças foram montadas e não roda direto desta pasta |
 | `fonte/fotos` | as fotos do Bruno já recortadas e tratadas em preto e branco, antes de virar linha, ponto ou grão |
 | `legendas-ano-novo.md` | legenda do post de Ano Novo de cada modelo |
+| `de-onde-veio.jpg` | a inspiração de cada modelo ao lado da peça que saiu dela. As imagens antigas estão em domínio público |
 
 ## Regras que valem para os três
 - Nenhuma imagem gerada por IA. As fotos são do Bruno, e o tratamento (linha, ponto ou grão) é calculado em cima delas. A torre e o rei da Gravura são modelos 3D construídos por código e gravados com a mesma linha.

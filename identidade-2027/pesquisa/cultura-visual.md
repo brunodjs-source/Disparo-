@@ -104,6 +104,7 @@ O creme com preto sozinho também virou padrão de IA. Decidir por UMA tinta sat
 | FIDE Laws of Chess, Apêndice C (C.13) | https://handbook.fide.com/chapter/E012023 | parcial |
 | Chess annotation symbols, Wikipedia | https://en.wikipedia.org/wiki/Chess_annotation_symbols | parcial |
 | Staunton, The Chess-Player's Handbook, 1848 | https://archive.org/details/chessplayershand00stau | parcial (3 páginas lidas, 40 vistas em miniatura) |
+| Steinitz, The Modern Chess Instructor, 1889 (incluído depois, para mostrar os sinais ! e ? impressos) | https://archive.org/details/modernchessinstr00steirich | parcial (página 8 vista, texto só por busca) |
 | Bauhaus Kooperation, xadrez modelo XVI | https://bauhauskooperation.de/en/knowledge/the-bauhaus/works/plastic-arts/bauhaus-chess-set-model-xvi | integral (verbete curto) |
 | Shearer e Slawinski, Tout-Fait, cartaz de 1925 | https://www.toutfait.com/issues/volume2/issue_4/multimedia/shearer/shearer1.htm | parcial |
 | MoMA, cartaz de 1925 | https://www.moma.org/collection/works/5291 | não acessado (bloqueado), dados pelo resumo da busca |
