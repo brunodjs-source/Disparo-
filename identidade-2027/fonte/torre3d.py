@@ -5,7 +5,7 @@ def sdf_grid(n=160,R=4.4,Z=11.6,z0=-0.8):
     P=np.array([(int(round(r*n*16)),int(round((z-z0)*n*16))) for r,z in PERF],np.int32); g=np.zeros((int((Z-z0)*n),int(R*n)),np.uint8); cv2.fillPoly(g,[P],255,shift=4)
     g2=np.hstack([g[:,::-1],g]); di=cv2.distanceTransform((g2>0).astype(np.uint8),2,5); do=cv2.distanceTransform((g2==0).astype(np.uint8),2,5); d=(do-di)/n; return cv2.GaussianBlur(d,(0,0),n*0.030)[:,g.shape[1]:].astype(np.float32),n,z0
 G,N,Z0=sdf_grid()
-HW=0.30; ZS=9.02; ROT=np.deg2rad(30)
+HW=0.30; ZS=9.02; ROT=0.0   # dente cheio de frente e um vao de cada lado: a silhueta que todo mundo conhece
 def sdf(x,y,z,full=False):
     r=np.sqrt(x*x+y*y); d=cv2.remap(G,(r*N-0.5).astype(np.float32),((z-Z0)*N-0.5).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     s=np.full_like(d,9)
@@ -28,7 +28,7 @@ def sombra(x,y,z,L,k=5.0,n=30):
     s=np.ones_like(x); t=np.full_like(x,0.42)
     for i in range(n): d=sdf(x+L[0]*t,y+L[1]*t,z+L[2]*t); s=np.minimum(s,np.clip(k*d/t,0,1)); t=t+np.clip(d,0.05,0.5)
     return s
-def campos(h,w):
+def campos(h,w,arq='torre_campos.npz'):
     x,y,z,hit,e,(ca,sa)=raios(h,w); nx,ny,nz=normal(x,y,z); _,corte=sdf(x,y,z,True)
     L=np.array([-0.62,-0.62,0.50]); L/=np.linalg.norm(L); sh=sombra(x+nx*0.05,y+ny*0.05,z+nz*0.05,L); dl=nx*L[0]+ny*L[1]+nz*L[2]; sh=np.where(dl<0.10,1,sh)
     dif=np.clip(dl,0,1); hv=np.array([L[0],L[1]-ca,L[2]+sa]); hv/=np.linalg.norm(hv); sp=np.clip(nx*hv[0]+ny*hv[1]+nz*hv[2],0,1)**22
@@ -36,7 +36,7 @@ def campos(h,w):
     tom=(0.10+0.80*dif*(0.25+0.75*sh)+0.17*rim+0.10*np.clip(nz,0,1))*(0.55+0.45*occ)+0.42*sp*sh; tom=np.clip(tom,0,1)
     r=np.sqrt(x*x+y*y); zb=np.where(hit,y*ca-z*sa,99).astype(np.float32); ed=np.abs(cv2.Laplacian(zb,cv2.CV_32F,ksize=3))>6.6*e
     nn=np.dstack([nx,ny,nz]).astype(np.float32); q=np.sqrt(((nn-cv2.blur(nn,(3,3)))**2).sum(2)); quina=(q>0.16)&hit&(z>8.6)
-    np.savez('torre_campos.npz',Y=((z*ca-r*sa)/e).astype(np.float32),th=np.arctan2(x,-y).astype(np.float32),x=(x/e).astype(np.float32),tom=tom.astype(np.float32),face=(corte&(np.abs(nz)<0.6)),hit=hit,ed=ed|quina,topo=hit&(nz>0.80)&(z>9.55),piso=hit&(nz>0.80)&(z>8.7)&(z<9.4)&(r<1.62))
+    np.savez(arq,Y=((z*ca-r*sa)/e).astype(np.float32),th=np.arctan2(x,-y).astype(np.float32),x=(x/e).astype(np.float32),tom=tom.astype(np.float32),face=(corte&(np.abs(nz)<0.6)),hit=hit,ed=ed|quina,topo=hit&(nz>0.80)&(z>9.55),piso=hit&(nz>0.80)&(z>8.7)&(z<9.4)&(r<1.62))
 _C={}
 def torre(h,lam,neg=False,cont=2.2,npz='torre_campos.npz'):
     """h = altura final em px; lam = periodo da linha em px finais. devolve tinta, silhueta"""
@@ -53,4 +53,4 @@ def torre(h,lam,neg=False,cont=2.2,npz='torre_campos.npz'):
     if not neg: ink=ink|ed
     ink&=hit|(ed&(not neg)); R=lambda q: cv2.resize(q.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA); return R(ink),R(hit)
 def rgba(c,cor,arq): b=[int(cor[i:i+2],16) for i in (5,3,1)]; cv2.imwrite(arq,np.dstack([np.full(c.shape,v) for v in b]+[c*255]).astype(np.uint8))
-if __name__=='__main__': t0=time.time(); campos(3000,2220); print('%.1fs'%(time.time()-t0))
+if __name__=='__main__': t0=time.time(); campos(3000,2220,*sys.argv[1:]); print('%.1fs'%(time.time()-t0))

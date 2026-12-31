@@ -2,6 +2,8 @@
 
 Data: 31/12/2026. Documento interno, privado. Vale para os três modelos de identidade.
 
+> **Aviso.** Este é o briefing de partida. A ideia central e as regras valem. Os três modelos descritos na seção 10 e o símbolo da seção 8 foram substituídos por Gravura, Notação e Viga durante o trabalho.
+
 Como ler as marcas de origem:
 - **[BASE]** está na base de conhecimento do cliente.
 - **[REL]** vem de um relatório de pesquisa desta pasta.

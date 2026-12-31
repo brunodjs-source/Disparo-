@@ -43,7 +43,7 @@ def vao(ft,a,b,passo):
         d=[A[k][1] for k in (r-1,r,r+1) if k in A]
         if d: m=min(m,passo+x0-max(d))
     return m
-def curva(txt,ft,corpo,x=0,y=0,track=0.0,pares=None,feat=None):
+def curva(txt,ft,corpo,x=0,y=0,track=0.0,pares=None,feat=None,folga=None):
     """devolve (d, largura, bbox) com linha de base em y. track em em. pares: {indice: ajuste em em}"""
     f,gs,hf,_=ft; up=f['head'].unitsPerEm; e=corpo/up; b=hb.Buffer(); b.add_str(txt); b.guess_segment_properties(); hb.shape(hf,b,feat or {'kern':True,'liga':False,'lnum':True})
     d=[];cx=x;order=f.getGlyphOrder(); bb=[1e9,1e9,-1e9,-1e9]
@@ -53,7 +53,7 @@ def curva(txt,ft,corpo,x=0,y=0,track=0.0,pares=None,feat=None):
         if bp.bounds: q=bp.bounds; bb=[min(bb[0],q[0]),min(bb[1],q[1],q[3]),max(bb[2],q[2]),max(bb[3],q[1],q[3])]
         ps=p.x_advance+(track+(pares or {}).get(i,0))*up
         if i+1<len(b.glyph_infos) and not txt[i:i+2].count(' ') and len(b.glyph_infos)==len(txt):
-            v=vao(ft,n,order[b.glyph_infos[i+1].codepoint],ps); fo=FOLGA.get(os.path.basename(ft[3])[:-4],0)*up; ps+=max(0,fo-v); MEDE.append((round(v/up,3),txt[i:i+2],os.path.basename(ft[3])[:-4]))
+            v=vao(ft,n,order[b.glyph_infos[i+1].codepoint],ps); fo=(FOLGA.get(os.path.basename(ft[3])[:-4],0) if folga is None else folga)*up; ps+=max(0,fo-v); MEDE.append((round(v/up,3),txt[i:i+2],os.path.basename(ft[3])[:-4]))
         if txt[i:i+2]=='A ' and 'LibreCaslon' in ft[3]: ps+=0.052*up   # o A largo engole o espaco nesta letra
         if txt[i:i+2]==' j' and 'Lance' in ft[3]: ps+=0.055*up   # a cauda do j avanca sobre o espaco
         cx+=ps*e

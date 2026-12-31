@@ -23,7 +23,7 @@ Qual das quatro mais faltou no seu último lançamento?
 
 Quem joga xadrez a sério anota a partida e comenta cada lance.
 
-! é lance bem jogado.
+! é bom lance.
 ?? é erro grave.
 
 Antes de abrir 2027, faça isso com o seu último lançamento. Um sinal para cada decisão: a pesquisa, a oferta, o aquecimento, a abertura, o pós-venda.

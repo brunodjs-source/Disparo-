@@ -21,7 +21,7 @@ def meio(t,a,saida,per=8.0,ang=45,cor='#15181B',ss=4,lo=0.03,hi=0.965,nit=0.5):
 def paleto(saida,esc,x0,y0,W,H,alvo=0.60,per=8.0):
     from gravura3 import busto,tons
     from trama import queixo
-    g,a,cab,cara,_=busto(esc,x0,y0,W,H); t=tons(g,a,cab,cara,alvo=alvo); t=t*(1-0.45*queixo(H,W,esc,x0,y0,cab)); return meio(borda(t,a),a,saida,per=per,nit=0.9)
+    g,a,cab,cara,_=busto(esc,x0,y0,W,H); t=tons(g,a,cab,cara,alvo=alvo); t=t*(1-0.62*queixo(H,W,esc,x0,y0,cab,alc=170.0)); return meio(borda(t,a),a,saida,per=per,nit=0.9)
 if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     J=[('B2-pb.png','gr/mt-explica.png',1500,None),('C-pb.png','gr/mt-ouve.png',1300,None),('B-pb.png','gr/mt-pensa.png',1500,None)]

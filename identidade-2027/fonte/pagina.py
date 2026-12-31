@@ -6,6 +6,7 @@ T={'marca':'logotipo, símbolo, letras e cores','feliz2027':'peça de Ano Novo 2
 M={'A':dict(id='a',nome='A Gravura',L=['marca','feliz2027','capa','autoridade','frase','olhar','recusas','roque','divisao','reel','miolo','cliente','lado','story']),
    'B':dict(id='b',nome='B Notação',L=['marca','feliz2027','capa','autoridade','frase','comentada','retrato','roque','peca','miolo','cliente','lado','story']),
    'C':dict(id='c',nome='C Viga',L=['marca','feliz2027','capa','autoridade','frase','divisao','peca','roque','reel','miolo','cliente','story'])}
+ALT={'Ccliente':T['lado'],'Bautoridade':'Abrir a venda sem ouvir quem compra, com o sinal de erro grave','Cautoridade':'A aula é sua. O lançamento é comigo. Com retrato','Cdivisao':'Seu: o conteúdo, a oferta, o preço. Meu: a pesquisa, a equipe, os números, o plano B'}
 exec(open('pagina_textos.py').read())
 def web(n,w,q=84):
     im=Image.open(n+'.png').convert('RGB'); h=round(im.height*w/im.width); im.resize((w,h),Image.LANCZOS).save(D+f'img/{n}.webp','WEBP',quality=q,method=6); return w,h
@@ -13,7 +14,7 @@ h=open('/home/user/Disparo-/identidade-2027/pagina/modelo.html').read(); s=''
 for m,d in M.items():
     x=TX[m]; im=''; web(f'{m}-perfil',720)
     for i,n in enumerate(d['L']):
-        w,hh=web(f'{m}-{n}',1080 if n in('feliz2027','capa','marca','autoridade') else 900); im+=f'<img{" class=v" if n=="story" else ""} src="img/{m}-{n}.webp" width="{w}" height="{hh}" alt="{d["nome"]}: {T["lado"] if m+n=="Ccliente" else T[n]}"'+(' loading="lazy"' if i>2 else '')+'>'
+        w,hh=web(f'{m}-{n}',1080 if n in('feliz2027','capa','marca','autoridade') else 900); im+=f'<img{" class=v" if n=="story" else ""} src="img/{m}-{n}.webp" width="{w}" height="{hh}" alt="{d["nome"]}: {ALT.get(m+n,T[n])}"'+(' loading="lazy"' if i>2 else '')+'>'
         if i==0: im+=f'<img class="v p" src="img/{m}-perfil.webp" width="720" height="1280" alt="Perfil no celular com o modelo {d["nome"]}">'
     s+=f'<section class="m" id="{d["id"]}"><div><img class="logo" src="img/{m}-logo.svg" alt="Logotipo O Estrategista no modelo {d["nome"]}"><div class="ideia"><h2>{d["nome"]}</h2>{"".join(f"<p>{p}</p>" for p in x["ideia"])}<div class="passa"><button class="volta" type="button">Voltar</button><button class="segue" type="button">Próximas peças</button></div></div></div><div class="rolo" tabindex="0" role="region" aria-label="Peças do modelo {d["nome"]}">{im}</div><div class="par"><div><h4>Onde ele ganha</h4><p>{x["ganha"]}</p></div><div><h4>O que ele exige</h4><p>{x["exige"]}</p></div><div><h4>Letras e cores</h4><p>{x["letras"]}</p></div></div></section>'
 for m,a in (('A','A-logotipo-petroleo'),('B','B-logotipo-tinta'),('C','C-assinatura-branco')): shutil.copy(f'logos/{a}.svg',D+f'img/{m}-logo.svg')

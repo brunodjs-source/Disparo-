@@ -53,7 +53,7 @@ def pe(W=1040):
 def rosto(): t,a,p,ex=retratoB(1890); return par('rosto',t,a,p,ex,8.4,6.8,1.2,vol=26,rec=(396,7,396+1080,7+1080))
 def rook():
     from torre3d import torre,rgba
-    for tag,h,lam in (('g',1640,8.2),('m',900,6.4),('p',420,5.0),('v',374,4.6)):
+    for tag,h,lam in (('g',1640,8.2),('m',900,6.4),('p',420,5.0),('v',374,4.6),('f',340,4.4),('i',600,5.4)):
         a,s=torre(h,lam); b,_=torre(h,lam,neg=True); rgba(a,PET,f'gr/torre-{tag}-pos.png'); rgba(b,OSSO,f'gr/torre-{tag}-neg.png'); rgba((s>0.5).astype(np.float32),OSSO,f'gr/torre-{tag}-fpos.png'); rgba((s>0.5).astype(np.float32),PET,f'gr/torre-{tag}-fneg.png')
     return 'torre',a.shape
 def rei():
