@@ -14,7 +14,7 @@ class PB(Peca):
         """titulo em Lance Black"""
         o=[]
         for i,l in enumerate(L):
-            xx=x+(0.055*corpo if l[0]=='j' else 0); d,w,b=curva(l,ft,corpo,xx,y+i*ent,track); o.append(d)
+            xx=x+(0.095*corpo if l[0]=='j' else 0); d,w,b=curva(l,ft,corpo,xx,y+i*ent,track); o.append(d)
             s.tx.append((l,round(corpo),[round(v,1) for v in b]))
         s.svg(n,P(cor,''.join(o))); return s
     def sin(s,n,q,x,y,A,cor=TINTA,mini=False,dir=False):
@@ -36,7 +36,7 @@ def retrato():
     p=PB('B-retrato',1080,1350); c=cfit('O dia que mais vende',944); p.tit('titulo',['O dia que mais vende','não é a abertura.'],c,64,150,c*1.02); w,h=Image.open('gr/mt-pensa.png').size; W=1420; p.img('retrato meio-tom','gr/mt-pensa.png',-196,1350-round(h*W/w)+96,W); return p.sig(base=376).grava()
 def comentada():
     p=PB('B-comentada',1080,1350,PAP); c=cfit('Partida comentada',944); p.tit('titulo',['Partida comentada'],c,64,152,0)
-    R=[(['Vender na primeira','semana, sem aquecer'],'?','Erro'),(['Prometer sete','dígitos'],'??','Erro grave'),(['Ouvir quem','não comprou'],'!','Bom lance'),(['Plano B escrito','antes de começar'],'!!','Lance brilhante')]; y0=236; hh=229
+    R=[(['Vender na primeira','semana, sem aquecer'],'?','Erro'),(['Prometer','sete dígitos'],'??','Erro grave'),(['Ouvir quem','não comprou'],'!','Bom lance'),(['Plano B escrito','antes de começar'],'!!','Lance brilhante')]; y0=236; hh=229
     for i,(l,q,e) in enumerate(R):
         y=y0+i*hh; p.cor(f'casa {i+1}',AMA if i%2==0 else PAP,0,y,1080,hh) if i%2==0 else None; p.txt(f'lance {i+1}',l,B7,58,66,y+101,66,TINTA,-0.012); p.sin(f'sinal {i+1}',q,1012,y+30,112,dir=True)
         w=curva(e,STX,38,0,0)[2][2]; p.txt(f'veredito {i+1}',[e],STX,38,1012-w,y+192,0,TINTA)

@@ -55,6 +55,7 @@ def curva(txt,ft,corpo,x=0,y=0,track=0.0,pares=None,feat=None):
         if i+1<len(b.glyph_infos) and not txt[i:i+2].count(' ') and len(b.glyph_infos)==len(txt):
             v=vao(ft,n,order[b.glyph_infos[i+1].codepoint],ps); fo=FOLGA.get(os.path.basename(ft[3])[:-4],0)*up; ps+=max(0,fo-v); MEDE.append((round(v/up,3),txt[i:i+2],os.path.basename(ft[3])[:-4]))
         if txt[i:i+2]=='A ' and 'LibreCaslon' in ft[3]: ps+=0.052*up   # o A largo engole o espaco nesta letra
+        if txt[i:i+2]==' j' and 'Lance' in ft[3]: ps+=0.055*up   # a cauda do j avanca sobre o espaco
         cx+=ps*e
     REG[(txt,)+tuple(round(v) for v in bb)]=''.join(d)
     return ''.join(d),cx-x-track*corpo,bb
