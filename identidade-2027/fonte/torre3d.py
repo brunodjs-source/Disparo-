@@ -36,7 +36,7 @@ def campos(h,w):
     tom=(0.10+0.80*dif*(0.25+0.75*sh)+0.17*rim+0.10*np.clip(nz,0,1))*(0.55+0.45*occ)+0.42*sp*sh; tom=np.clip(tom,0,1)
     r=np.sqrt(x*x+y*y); zb=np.where(hit,y*ca-z*sa,99).astype(np.float32); ed=np.abs(cv2.Laplacian(zb,cv2.CV_32F,ksize=3))>6.6*e
     nn=np.dstack([nx,ny,nz]).astype(np.float32); q=np.sqrt(((nn-cv2.blur(nn,(3,3)))**2).sum(2)); quina=(q>0.16)&hit&(z>8.6)
-    np.savez('torre_campos.npz',Y=((z*ca-r*sa)/e).astype(np.float32),th=np.arctan2(x,-y).astype(np.float32),x=(x/e).astype(np.float32),tom=tom.astype(np.float32),face=(corte&(np.abs(nz)<0.6)),hit=hit,ed=ed|quina)
+    np.savez('torre_campos.npz',Y=((z*ca-r*sa)/e).astype(np.float32),th=np.arctan2(x,-y).astype(np.float32),x=(x/e).astype(np.float32),tom=tom.astype(np.float32),face=(corte&(np.abs(nz)<0.6)),hit=hit,ed=ed|quina,topo=hit&(nz>0.80)&(z>9.55),piso=hit&(nz>0.80)&(z>8.7)&(z<9.4)&(r<1.62))
 _C={}
 def torre(h,lam,neg=False,cont=2.2,npz='torre_campos.npz'):
     """h = altura final em px; lam = periodo da linha em px finais. devolve tinta, silhueta"""
@@ -46,6 +46,10 @@ def torre(h,lam,neg=False,cont=2.2,npz='torre_campos.npz'):
     c=lambda p,cv: p>=0.5+0.5*np.cos(np.pi*np.clip(cv,0,1)); l1=c(0.5+0.5*np.cos(2*np.pi*Y),cov); l2=c(0.5+0.5*np.cos(2*np.pi*(Y*0.55+th*13*7/lam*h/1350)),np.clip((d-0.66)/0.34,0,1)*0.42)
     l3=c(0.5+0.5*np.cos(2*np.pi*(C['x']/(l*0.92)+0.35*Y)),np.clip(cov*1.06+0.05,0,1)); ink=np.where(C['face'],l3,l1|(l2&(d>0.70)))
     n=max(1,int(round(cont*f)))|1; ed=cv2.dilate(C['ed'].astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n)))>0
+    if 'topo' in C:   # topo das ameias: plano claro limpo; piso interno: sombra cheia
+        tp,ps=C['topo'],C['piso']; m=max(1,int(round(1.1*f)))|1; K=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(m,m)); viz=cv2.dilate(tp.astype(np.uint8),np.ones((2*m+3,2*m+3),np.uint8))>0
+        ink=np.where(tp,bool(neg),np.where(ps,not neg,ink)); 
+        if neg: ink=ink&~((cv2.dilate(C['ed'].astype(np.uint8),K)>0)&viz)
     if not neg: ink=ink|ed
     ink&=hit|(ed&(not neg)); R=lambda q: cv2.resize(q.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA); return R(ink),R(hit)
 def rgba(c,cor,arq): b=[int(cor[i:i+2],16) for i in (5,3,1)]; cv2.imwrite(arq,np.dstack([np.full(c.shape,v) for v in b]+[c*255]).astype(np.uint8))

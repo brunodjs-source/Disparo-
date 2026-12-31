@@ -6,7 +6,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
 import re
-RX=0.30            # largura da torre / altura
+from excl import PROP as RX
 def _gancho():
     f,gs,_,_=B9; g=f.getBestCmap()[ord('?')]; r=DecomposingRecordingPen(gs); gs[g].draw(r); C=[];cur=[]
     for op,a in r.value:
@@ -17,7 +17,7 @@ def _gancho():
 GAN,GB,PB=_gancho()
 def interrog(x,y,A,mini=False):
     """devolve (d, largura). topo em y, base em y+A"""
-    dh=0.185*A; ds=0.64*RX*A; hG=0.735*A   # gancho ocupa a altura do fuste da torre
+    dh=0.50*RX*A; ds=0.66*RX*A; hG=A-dh-0.185*RX*A   # gancho ocupa a altura do fuste da torre
     e=hG/(GB[3]-GB[1]); w=(GB[2]-GB[0])*e; p=RecordingPen(); p.value=GAN; sp=SVGPathPen(None,ntos=lambda v:f'{v:.2f}'); p.replay(TransformPen(sp,(e,0,0,-e,x-GB[0]*e,y+GB[3]*e)))
     # ponto quadrado sob a ponta do gancho
     cx=x+((PB[0]+PB[2])/2-GB[0])*e; d=sp.getCommands()+f'M{cx-ds/2:.2f} {y+A-dh:.2f}h{ds:.2f}v{dh:.2f}h{-ds:.2f}Z'; return d,w

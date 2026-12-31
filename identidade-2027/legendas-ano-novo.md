@@ -2,7 +2,7 @@
 
 Nada foi publicado. Cada legenda só funciona com a arte do mesmo modelo.
 
-## A Gravura (arte: A-gravura/02-feliz2027.png)
+## Modelo A, Gravura (arte: A-gravura/02-feliz2027.png)
 
 Feliz ano novo.
 
@@ -19,7 +19,7 @@ Qual das quatro mais faltou no seu último lançamento?
 
 #lancamento #estrategiadelancamento #especialistas #planejamento2027
 
-## A Notação (arte: B-notacao/02-feliz2027.png)
+## Modelo B, Notação (arte: B-notacao/02-feliz2027.png)
 
 Quem joga xadrez a sério anota a partida e comenta cada lance.
 
@@ -34,16 +34,17 @@ Feliz ano novo.
 
 #lancamento #estrategiadelancamento #especialistas #xadrez
 
-## A Viga (arte: C-viga/02-feliz2027.png)
+## Modelo C, Viga (arte: C-viga/02-feliz2027.png)
 
-O ano é seu: a agenda, a promessa, o nome na porta.
+Feliz ano novo. Que o seu comece com plano.
 
-O plano é meu: a pesquisa, a equipe, os números e o plano B.
+Pegue uma folha e divida em duas partes.
 
-Quando essa divisão está clara antes de começar, o especialista atende em paz e o lançamento anda.
+Na sua, escreva o conteúdo, a oferta e o preço.
+Na de quem comanda, escreva a pesquisa, a equipe, os números e o plano B.
 
-O que você quer tirar das suas costas em 2027?
+Se a segunda parte também ficou com você, já sabe por onde começar 2027.
 
-Feliz ano novo.
+O que você quer tirar das suas costas primeiro?
 
 #lancamento #estrategiadelancamento #especialistas #planejamento2027

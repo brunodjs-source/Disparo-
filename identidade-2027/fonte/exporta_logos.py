@@ -36,10 +36,13 @@ for q_,n in (('!','lance-bom'),('?','erro'),('!!','lance-brilhante'),('??','erro
 # ---------- C
 d,_,_=curva(T,SGO,300,0,0); a=limpa(d)
 for n,k in (('cobalto',COB),('branco',BRA)): salva(f'C-logotipo-{n}',[(k,a)],T)
-def simb(A):
-    t=A*0.31; g=A*0.135; q=A-t-g; return cam(f'M0 0H{A}V{A}H{A-t}V{t}H0Z'),cam(f'M0 {A-q}H{q}V{A}H0Z')
-v,q_=simb(1000); salva('C-simbolo-cobalto',[(COB,v),(COB,q_)],T+' (simbolo)'); salva('C-simbolo-branco',[(BRA,v),(BRA,q_)],T+' (simbolo)'); salva('C-simbolo-casa',[(COB,ret(-500,-500,2000,2000)),(BRA,v),(BRA,q_)],T+' (simbolo)')
-d,_,bb=curva(T,SGO,300,0,0); m=230; Wv=bb[2]+m+560; esp=560; y0=bb[1]-(esp-(bb[3]-bb[1]))/2+18; viga=cam(f'M{-m} {y0}H{Wv}V{y0+esp*2.05}H{Wv-esp}V{y0+esp}H{-m}Z'); salva('C-viga-cobalto',[(COB,op(viga,a,D))],T); salva('C-viga-branco',[(BRA,op(viga,a,D))],T)
+import c as C_
+def simb(A): x=re.findall(r'd="([^"]+)"',C_.simbolo(0,0,A,'x')[0])[0]; q=A*(1-C_.ST-C_.SG_); return cam(x),cam(f'M0 {A-q}H{q}V{A}H0Z')
+v,q_=simb(1000); t_=op(v,q_,U)
+salva('C-simbolo-cobalto',[(COB,t_)],T+' (simbolo)'); salva('C-simbolo-branco',[(BRA,t_)],T+' (simbolo)'); salva('C-simbolo-casa',[(COB,ret(-500,-500,2000,2000)),(BRA,t_)],T+' (simbolo)')
+d,_,_=encaixa(T,SGO,708/190*1000,(190+46)/190*1000,base=(190-26)/190*1000); ass=op(t_,cam(d),U)
+for n,k in (('cobalto',COB),('branco',BRA)): salva(f'C-assinatura-{n}',[(k,ass)],T)
+d,_,bb=curva(T,SGO,580,680,0); y0=-720; vg=cam(re.findall(r'd="([^"]+)"',C_.viga(y0,'x',e=1040,xf=9400,H=y0+2400))[0]); d,_,_=curva(T,SGO,580,680,y0+720); vg=op(vg,cam(d),D); salva('C-viga-cobalto',[(COB,vg)],T); salva('C-viga-branco',[(BRA,vg)],T)
 json.dump(L,open('logos/lista.json','w'))
 h='<body style="margin:0;background:#8a8f94;display:flex;flex-wrap:wrap;gap:30px;padding:30px;width:1940px">'+''.join(f'<div style="font:20px sans-serif"><img src="logos/{n}.svg" style="height:{150 if r>2 else 240}px;display:block">{n}</div>' for n,r in L)
 open('t.html','w').write(h)

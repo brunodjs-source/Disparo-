@@ -1,15 +1,18 @@
-INTRO='Cada modelo tem letra, cor, símbolo e jeito de diagramar próprios. Nenhuma imagem foi gerada por inteligência artificial. Role as peças para o lado, compare no fim da página e escolha um.'
+INTRO='Os três partem da mesma ideia. No xadrez, o roque guarda o rei e põe a torre em jogo. O nome do especialista é o rei. Você é a torre. O que muda é a letra, a cor, o símbolo e o jeito de diagramar.</p><p>Nenhuma imagem foi gerada por IA. As fotos são suas.'
 TX={
-'A':dict(ideia=['Gravura em linha é a linguagem do documento que vale: apólice, certificado, selo. Aqui o seu rosto e as peças de xadrez são gravados linha por linha.','Uma reta corta cada peça em claro e escuro. Tudo que passa por ela inverte de cor: é o antes e o depois de você assumir o comando.'],
- ganha='É a mais séria das três. Médico, advogado e contador já confiam nesse código antes de ler a primeira palavra. A assinatura sublinhada diz que alguém responde pelo trabalho.',
- exige='Toda foto nova precisa passar pela gravação antes de virar peça. O processo já está pronto, mas não combina com post feito na pressa.',
+'A':dict(ideia=['Gravura em linha é a linguagem do documento que vale: apólice, certificado, selo. Aqui o seu rosto e as peças de xadrez são impressos linha por linha, e o que muda é só a espessura do traço.','Uma divisa corta cada peça em claro e escuro. A letra que passa por ela inverte de cor. O seu rosto não: ele atravessa inteiro.'],
+ ganha='É o mais sério dos três. Conversa com médico, advogado e contador, que convivem com diploma, carimbo e contrato todo dia. A assinatura sublinhada diz que alguém responde pelo trabalho.',
+ exige='Toda foto nova passa pela gravação antes de virar peça. O processo já está pronto, mas pede foto nítida e não combina com post feito na pressa.',
  letras='Libre Caslon Condensed nos títulos, STIX Two Text na leitura. Petróleo 12303A e osso E5E8E2, só duas cores.'),
-'B':dict(ideia=['Quem joga xadrez a sério anota a partida e comenta cada lance: ! é lance bom, ? é erro, ?? é erro grave. Eu juntei a exclamação com a torre.','O sinal é o logotipo e também o formato do conteúdo. Cada post pega uma decisão de lançamento e dá o veredito.'],
- ganha='É a mais fácil de lembrar. Dá para reconhecer em miniatura, sem foto e sem ler. Também é a que mais rende pauta: sempre existe um lance do mercado para comentar.',
- exige='Coragem de julgar em público e tom seco. Amarelo com texto agressivo vira promoção de loja, então o vocabulário precisa ficar contido.',
- letras='Besley nos títulos, STIX Two Text na leitura. Amarelo F2C21A, tinta 15181B e branco frio F4F4F0.'),
-'C':dict(ideia=['Uma viga atravessa a peça e sustenta o que está em cima. Em cima fica o que é do cliente. Embaixo, o que é seu.','No símbolo, a viga dobra e protege um quadrado menor. É a torre ao lado do rei, desenhada com duas formas.'],
- ganha='É a mais rápida de produzir e a que melhor convive com a marca do cliente: a viga continua e o fundo passa a ser a cor do especialista.',
- exige='Foto boa e atual, porque ela aparece sem tratamento que esconda defeito. Azul também é a cor mais usada do mercado, então quem diferencia é a viga, não a cor.',
- letras='Viga Condensada, letra que eu redesenhei para a marca a partir da Special Gothic Condensed One. Cobalto 1B37CF, branco F1F2EE e preto só na foto.')}
-FIM='''<div class="t"><h3>%%REC%%</h3></div>'''
+'B':dict(ideia=['Quem joga xadrez a sério anota a partida e comenta cada lance: !&nbsp;é lance bom, ?&nbsp;é erro, ??&nbsp;é erro grave. Eu juntei a exclamação com a torre.','O sinal é o logotipo e também o formato do conteúdo: cada post pega uma decisão de lançamento e dá o veredito.'],
+ ganha='É o mais fácil de lembrar. Dá para reconhecer em miniatura, sem foto e sem ler. Também é o que mais rende pauta, porque sempre existe um lance do mercado para comentar.',
+ exige='Coragem de julgar em público e tom seco. Amarelo com preto pode parecer promoção para o cliente mais conservador, então o texto precisa ficar contido.',
+ letras='Lance nos títulos, letra que eu derivei da Besley: ao digitar&nbsp;!, já sai a torre. STIX Two Text na leitura. Amarelo F2C21A, tinta 15181B e branco frio F4F4F0.'),
+'C':dict(ideia=['No símbolo, uma torre em ângulo reto guarda um quadrado. O quadrado é o seu cliente e recebe a cor da marca dele. A torre é você.','Nas peças, a torre vira uma viga que atravessa a página. Em cima fica o que é do cliente. Embaixo, o que é seu.'],
+ ganha='É o que melhor convive com a marca do cliente: a viga continua e o fundo passa a ser a cor do especialista. Também é o mais rápido de produzir no dia a dia.',
+ exige='Azul é cor muito usada no mercado. Quem diferencia é a torre, então ela precisa aparecer em toda peça.',
+ letras='Viga Condensada, letra que eu redesenhei para a marca a partir da Special Gothic Condensed One. Cobalto 1B37CF e branco F1F2EE. A foto é impressa na mesma tinta, em grão.')}
+FIM='''<div class="t"><h3>Eu fecharia na Gravura.</h3><p>Quem contrata você coloca o próprio nome em risco. A Gravura é a que mais transmite peso e cuidado, e é a que aproveita melhor o seu rosto. A Notação é a mais fácil de lembrar, boa se você quiser comprar briga. A Viga é a mais prática se a prioridade for produzir rápido ao lado da marca do cliente.</p></div>
+<div class="par"><div><h4>Como foi feito</h4><p>Linha, ponto e grão são calculados em cima de fotos suas, como numa impressão. As letras são de uso livre, desenhadas por tipógrafos, e duas foram redesenhadas para a marca. Retoquei a estampa da camiseta, uma etiqueta, as manchas de sol no rosto e um fio solto do paletó.</p></div>
+<div><h4>O que falta</h4><p>Uma sessão de fotos com luz de lado e fundo liso melhora qualquer um dos três. Antes de registrar a marca, falta a consulta no INPI: eu só procurei parecidas na internet. Os PSDs foram conferidos por programa, ainda não abertos no Photoshop.</p></div>
+<div><h4>Depois da escolha</h4><p>Levo o modelo para capas e legendas de reel, carrossel e story, entrego o conjunto inteiro em PSD e troco as regras antigas de preto com dourado.</p></div></div>'''

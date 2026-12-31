@@ -31,7 +31,12 @@ def maos():
     c=cv2.imread('A4-cor.png',-1); g0=cv2.imread('A4-pb.png',-1); x0,y0,x1,y1=372,868,1284,1552; c=c[y0:y1,x0:x1]; g0=g0[y0:y1,x0:x1]; yc=cv2.cvtColor(c[...,:3],cv2.COLOR_BGR2YCrCb); sk=((yc[...,1]>146)&(yc[...,2]<120)&(yc[...,0]>45)&(c[...,3]>200)).astype(np.uint8)*255
     sk=cv2.morphologyEx(cv2.morphologyEx(sk,cv2.MORPH_OPEN,np.ones((7,7),np.uint8)),cv2.MORPH_CLOSE,np.ones((33,33),np.uint8)); n,l,s,_=cv2.connectedComponentsWithStats(sk); o=np.argsort(-s[1:,4])[:2]+1; sk=cv2.dilate(np.isin(l,o).astype(np.uint8)*255,np.ones((5,5),np.uint8))
     W=1080; H=round((y1-y0)*W/(x1-x0)); r=lambda q: cv2.resize(q,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255; g,a,p=np.clip(r(g0[...,0]),0,1),np.clip(r(g0[...,3]),0,1),cv2.GaussianBlur(np.clip(r(sk),0,1),(0,0),2.5)
-    a=np.where(a>0.5,1.0,a).astype(np.float32); t=tom(g,a); t=np.clip(t*1.04+0.02,0,1)**0.86; f=cv2.GaussianBlur((p>0.5).astype(np.float32),(0,0),14); return par('maos',t.astype(np.float32),a,p,dict(feic=f*0.8),6.4,4.6,1.0,rec=(0,0,W,H))
+    a=np.where(a>0.5,1.0,a).astype(np.float32); t=tom(g,a); t=np.clip(t*1.04+0.02,0,1)**0.86; f=cv2.GaussianBlur((p>0.5).astype(np.float32),(0,0),14)
+    # vao entre o braco e o corpo: vira sombra (queima de laboratorio), senao le como mancha clara no paleto
+    n,l,s,_=cv2.connectedComponentsWithStats((a<=0.5).astype(np.uint8))
+    for i in range(1,n):
+        if s[i,0]>0 and s[i,1]>0 and s[i,0]+s[i,2]<500 and s[i,1]+s[i,3]<H: m=cv2.dilate((l==i).astype(np.uint8),np.ones((9,9),np.uint8)); mm=cv2.GaussianBlur(m.astype(np.float32),(0,0),3); t=t*(1-mm)+0.07*mm; a=np.maximum(a,m.astype(np.float32))
+    return par('maos',t.astype(np.float32),a,p,dict(feic=f*0.8),6.4,4.6,1.0,rec=(0,0,W,H))
 def pe(W=1040):
     c=cv2.imread('A4-cor.png',-1); g0=cv2.imread('A4-pb.png',-1); x0,y0,x1,y1=150,120,1310,1500; c=c[y0:y1,x0:x1]; g0=g0[y0:y1,x0:x1]; yc=cv2.cvtColor(c[...,:3],cv2.COLOR_BGR2YCrCb)
     sk=((yc[...,1]>146)&(yc[...,2]<120)&(yc[...,0]>45)&(c[...,3]>200)).astype(np.uint8)*255; sk=cv2.morphologyEx(cv2.morphologyEx(sk,cv2.MORPH_OPEN,np.ones((7,7),np.uint8)),cv2.MORPH_CLOSE,np.ones((33,33),np.uint8)); sk[:900]=0; n,l,s,_=cv2.connectedComponentsWithStats(sk); o=np.argsort(-s[1:,4])[:2]+1; sk=cv2.dilate(np.isin(l,o).astype(np.uint8)*255,np.ones((5,5),np.uint8))

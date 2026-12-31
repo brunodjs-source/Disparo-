@@ -7,8 +7,8 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
-from excl import excl
-B='/tmp/claude-0/s/342089934394/scratchpad/build/'; RX=0.30
+from excl import excl,PROP as RX
+B='/tmp/claude-0/s/342089934394/scratchpad/build/'
 def contornos(gs,n):
     r=DecomposingRecordingPen(gs); gs[n].draw(r); C=[];c=[]
     for op,a in r.value:
@@ -33,7 +33,7 @@ def faz(orig,saida,estilo,peso,q):
     ls=u(0.085)
     def torre(t): parse_path(excl(0,0,A,RX*A,'b'),Cu2QuPen(TransformPen(t,(1,0,0,-1,ls,A)),0.6,reverse_direction=False))
     n=cm[ord('!')]; poe(n,torre,ls+RX*A+r)
-    n=cm[ord('?')]; C=sorted(contornos(gs,n),key=lambda c:-(cx(gs,c)[3]-cx(gs,c)[1])); G=cx(gs,C[0]); dh=0.185*A; ds=0.64*RX*A; e=0.735*A/(G[3]-G[1]); w=(G[2]-G[0])*e
+    n=cm[ord('?')]; C=sorted(contornos(gs,n),key=lambda c:-(cx(gs,c)[3]-cx(gs,c)[1])); G=cx(gs,C[0]); dh=0.50*RX*A; ds=0.66*RX*A; e=(A-dh-0.185*RX*A)/(G[3]-G[1]); w=(G[2]-G[0])*e
     # base quadrada centrada na ponta do gancho
     pts=[p for op,a in C[0] for p in a if p and p[1]<G[1]+0.10*(G[3]-G[1])]; m=(min(p[0] for p in pts)+max(p[0] for p in pts))/2
     lq=u(0.062)
