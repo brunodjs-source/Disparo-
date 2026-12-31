@@ -1,7 +1,7 @@
 from tipo import *; from excl import excl
 # ---- fontes por modelo
 LC=fonte('librecasloncondensed/LibreCaslonCondensed[wght].ttf',wght=700); STX=fonte('stixtwotext/STIXTwoText[wght].ttf',wght=600); STM=fonte('stixtwotext/STIXTwoText[wght].ttf',wght=500)
-B9=fonte('besley/Besley[wght].ttf',wght=900); B7=fonte('besley/Besley[wght].ttf',wght=700)
+_b='/tmp/claude-0/s/342089934394/scratchpad/build/'; B9=fonte(_b+'Lance-Black.ttf'); B7=fonte(_b+'Lance-Bold.ttf')
 SG=fonte('specialgothiccondensedone/SpecialGothicCondensedOne-Regular.ttf'); CH=fonte('chivo/Chivo[wght].ttf',wght=600); CH5=fonte('chivo/Chivo[wght].ttf',wght=500)
 # ---- cores
 PET,OSSO='#12303A','#E5E8E2'          # A gravura

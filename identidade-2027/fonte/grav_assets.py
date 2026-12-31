@@ -13,7 +13,7 @@ def par(tag,t,a,p,ex,lam,lamP,tr=1.1,vol=22,vb=4.0,rec=None):
     png(gravar(t,a,p,lam=lam,lamP=lamP,vol=vol,vb=vb,negativo=True,traco=tr*0.9,curva=CN,ss=3 if t.shape[1]>1600 else 4,**{**ex,'cab':None,'cen':None}),OSSO,f'gr/{tag}-neg.png'); return tag,t.shape
 def pensa(W=1560): t,a,p,ex=retratoB(W); return par('pensa',t,a,p,ex,6.4,4.9)
 def olhos():
-    W=3420; t,a,p,ex=retratoB(W); s=W/2040; return par('olhos',t,a,p,ex,10.5,8.6,1.25,vol=34,rec=(round(690*s),round(440*s),round(690*s)+1080,round(440*s)+760))
+    W=3420; t,a,p,ex=retratoB(W); s=W/2040; return par('olhos',t,a,p,ex,10.5,8.6,1.25,vol=34,rec=(round(676*s),round(440*s),round(676*s)+1080,round(440*s)+760))
 def cor2(c,y): yc=cv2.cvtColor(c,cv2.COLOR_BGR2YCrCb); return yc
 def tronco():
     c=cv2.imread('A4-cor.png',-1)[760:1640,150:1350]; g0=cv2.imread('A4-pb.png',-1)[760:1640,150:1350]; yc=cv2.cvtColor(c[...,:3],cv2.COLOR_BGR2YCrCb); sk=((yc[...,1]>146)&(yc[...,2]<120)&(yc[...,0]>45)&(c[...,3]>200)).astype(np.uint8)*255
@@ -48,7 +48,7 @@ def pe(W=1040):
 def rosto(): t,a,p,ex=retratoB(1890); return par('rosto',t,a,p,ex,8.4,6.8,1.2,vol=26,rec=(396,7,396+1080,7+1080))
 def rook():
     from torre3d import torre,rgba
-    for tag,h,lam in (('g',1640,8.2),('m',900,6.4),('p',420,5.0)):
+    for tag,h,lam in (('g',1640,8.2),('m',900,6.4),('p',420,5.0),('v',374,4.6)):
         a,s=torre(h,lam); b,_=torre(h,lam,neg=True); rgba(a,PET,f'gr/torre-{tag}-pos.png'); rgba(b,OSSO,f'gr/torre-{tag}-neg.png'); rgba((s>0.5).astype(np.float32),OSSO,f'gr/torre-{tag}-fpos.png'); rgba((s>0.5).astype(np.float32),PET,f'gr/torre-{tag}-fneg.png')
     return 'torre',a.shape
 def rei():
