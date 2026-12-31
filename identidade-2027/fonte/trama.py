@@ -1,4 +1,4 @@
-"""Linha unica: a figura inteira e impressa com uma linha so, sempre na mesma direcao. O que muda e a espessura.
+"""Linha unica: a figura inteira e impressa com uma linha so. A linha acompanha o volume do rosto (vol, sv) e o que faz o claro e o escuro e a espessura.
 O papel (osso) vai por baixo da figura, entao ela atravessa a divisao sem emenda: so o fundo inverte."""
 import cv2,numpy as np,sys,time
 from concurrent.futures import ProcessPoolExecutor
@@ -7,18 +7,18 @@ CUR=[(0,0.0),(0.05,0.045),(0.25,0.245),(0.5,0.50),(0.75,0.765),(0.9,0.925),(1,1.
 def nblur(x,A,s): return cv2.GaussianBlur(x*A,(0,0),s)/np.maximum(cv2.GaussianBlur(A,(0,0),s),1e-3)
 def png(c,cor,arq): b=[int(cor[i:i+2],16) for i in (5,3,1)]; cv2.imwrite(arq,np.dstack([np.full(c.shape,v) for v in b]+[np.clip(c,0,1)*255]).astype(np.uint8))
 def solta(a): n,l,s,_=cv2.connectedComponentsWithStats((a>0.5).astype(np.uint8)); m=(l==1+np.argmax(s[1:,4])); return a*cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8))
-def linha(t,a,lam=5.0,vol=9,cont=0.9,ss=4,nit=0.55,cur=CUR,ang=ANG,borda=None):
-    """t tom 0..1 (claro=1), a alfa. devolve cobertura de tinta"""
+def linha(t,a,lam=5.0,vol=44,cont=0.9,ss=4,nit=0.55,cur=CUR,ang=ANG,borda=None,sv=5.5):
+    """t tom 0..1 (claro=1), a alfa. vol = quanto a linha se curva com a luz; sv = suavidade dessa curva. devolve cobertura de tinta"""
     h,w=t.shape; S=(w*ss,h*ss); up=lambda q: cv2.resize(q.astype(np.float32),S,interpolation=cv2.INTER_CUBIC)
     q=np.clip(t+nit*(nblur(t,a,lam*0.17)-nblur(t,a,lam*1.35)),0,1); T=up(nblur(q,a,lam*0.13)); A=up(a); yy,xx=np.mgrid[0:S[1],0:S[0]].astype(np.float32)/ss
-    v=nblur(t,a,lam*4.2); v-=np.median(v[a>0.5]); cov=np.interp(1-T,*zip(*cur)).astype(np.float32); p=0.5+0.5*np.cos(2*np.pi*(yy*np.cos(ang)+xx*np.sin(ang)-vol*up(v))/lam)
+    v=nblur(t,a,lam*sv); v-=np.median(v[a>0.5]); cov=np.interp(1-T,*zip(*cur)).astype(np.float32); p=0.5+0.5*np.cos(2*np.pi*(yy*np.cos(ang)+xx*np.sin(ang)-vol*up(v))/lam)
     ink=(p>=0.5+0.5*np.cos(np.pi*np.clip(cov,0,1)))&(A>0.5)&(cov>0.03)
     if cont:
         er=cv2.erode((A>0.5).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*cont*ss)|1,)*2)); ink|=(A>0.5)&(er==0)&(yy<h-3)&(xx>3)&(xx<w-3)
     return cv2.resize(ink.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA)
 def salva(tag,t,a,rec=None,**k):
     if rec: x0,y0,x1,y1=rec; t,a=t[y0:y1,x0:x1],a[y0:y1,x0:x1]
-    else: a=solta(a)
+    a=solta(a)
     png((a>0.5).astype(np.float32),OSSO,f'gr/l-{tag}-papel.png'); png(linha(t,a,**k),PET,f'gr/l-{tag}.png'); cv2.imwrite(f'gr/l-{tag}-tom.png',(np.clip(t*a+(1-a),0,1)*255).astype(np.uint8)); return tag,t.shape
 # ---- foto do paleto
 def queixo(H,W,esc,x0,y0,cab):
@@ -31,10 +31,11 @@ def paleto(tag,esc,x0,y0,W,H,lam=5.0,alvo=0.56,**k):
 # ---- foto da mao no queixo e foto explicando
 def pensa(tag,W,lam,rec=None,**k): from gravura2 import retratoB; t,a,_,_=retratoB(W); return salva(tag,t,a,rec=rec,lam=lam,**k)
 def explica(tag,W,lam,**k):
-    from gravura2 import tom
-    q=cv2.imread('B2-pb.png',-1); H=round(1700*W/2160); r=lambda v: cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; return salva(tag,tom(r(q[...,0]),r(q[...,3])),r(q[...,3]),lam=lam,**k)
+    from gravura2 import tom,pele_explica
+    from grao import pele_igual
+    q=cv2.imread('B2-pb.png',-1); H=round(1700*W/2160); r=lambda v: cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; a=r(q[...,3]); return salva(tag,pele_igual(tom(r(q[...,0]),a),a,pele_explica(W),0.55),a,lam=lam,**k)
 T=dict(aut=lambda:paleto('aut',1.25,268,132,1080,930,4.8,alvo=0.53,nit=0.95),base=lambda:pensa('base',1380,5.0),pensa=lambda:pensa('pensa',1560,5.4),explica=lambda:explica('explica',1340,5.0),
-    rosto=lambda:pensa('rosto',1890,8.4,(396,7,1476,1087),vol=14),olhos=lambda:pensa('olhos',3900,9.6,(1385,903,2465,1663),vol=16,cont=0))
+    rosto=lambda:pensa('rosto',1890,8.4,(396,7,1476,1087),vol=75),olhos=lambda:pensa('olhos',3900,9.6,(1385,903,2465,1663),vol=84,cont=0))
 def roda(n): t0=time.time(); return (*T[n](),'%.0fs'%(time.time()-t0))
 if __name__=='__main__':
     with ProcessPoolExecutor(4) as e:

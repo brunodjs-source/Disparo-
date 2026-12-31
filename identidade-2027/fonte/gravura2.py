@@ -37,6 +37,11 @@ def gravar(g,A,pele,lam=6.5,ss=4,vol=22,vb=4.0,cab=None,cen=None,feic=None,cont=
         e=np.abs(Au-0.5)<0.5; er=cv2.erode((Au>0.5).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*cont*ss)|1,)*2)); ink|=(Au>0.5)&(er==0)&(yy<h-3)&(xx>3)&(xx<w-3)
     ink&=Au>0.5
     return cv2.resize(ink.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA)
+def pele_explica(W):
+    """mascara 0..1 da pele (rosto, pescoco e mao) na foto explicando, do tamanho pedido"""
+    q=cv2.imread('B2-pb.png',-1); c=cv2.imread('../real/B2-cor.png')[960:2660,0:2160]; yc=cv2.cvtColor(c,cv2.COLOR_BGR2YCrCb); sk=((yc[...,1]>140)&(yc[...,2]<120)&(yc[...,0]>50)&(q[...,3]>200)).astype(np.uint8)*255
+    sk=cv2.morphologyEx(cv2.morphologyEx(sk,cv2.MORPH_OPEN,np.ones((9,9),np.uint8)),cv2.MORPH_CLOSE,np.ones((61,61),np.uint8)); n,l,s,_=cv2.connectedComponentsWithStats(sk); sk=np.isin(l,[i for i in range(1,n) if s[i,4]>9000]).astype(np.uint8)*255
+    return cv2.resize(sk,(W,round(1700*W/2160)),interpolation=cv2.INTER_AREA).astype(np.float32)/255
 def retratoB(W,**k):
     """quadro B (mao no queixo)"""
     g=cv2.imread('B-gray.png',0).astype(np.float32)/255; a=cv2.imread('B-alfa.png',0).astype(np.float32)/255

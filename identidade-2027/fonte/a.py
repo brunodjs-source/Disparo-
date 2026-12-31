@@ -29,23 +29,35 @@ class PA(Peca):
         return s.d2(n,lambda c: P(c,''.join(o)))
     def sig(s,x,base,W=336):
         d,b,c=nomeA(W,x,base); REG[('O Estrategista',)+tuple(round(v) for v in b)]=d; s.tx.append(('O Estrategista',round(c),[round(v,1) for v in b])); return s.d2('assinatura',lambda k: P(k,d))
-S_FRASE=426
+S_FRASE=444
+def caixa(tag):
+    """limites da silhueta dentro do PNG da peca gravada"""
+    from PIL import Image
+    im=Image.open(f'gr/{tag}-fpos.png'); return im.size[0],im.getchannel('A').point(lambda v:255 if v>127 else 0).getbbox()
+CLI=[('#0F5A3F','#F1F2EE','Dra. Seu Nome','stixtwotext/STIXTwoText[wght].ttf',600),('#7C1F2E','#F1F2EE','Dr. Seu Nome','besley/Besley[wght].ttf',700),('#D9D6CE','#1D1D1B','Seu Nome Arquitetura','chivo/Chivo[wght].ttf',500)]
+def lado():
+    """a marca do cliente na frente, na cor e na letra dela. a divisa vira a etiqueta de quem assina"""
+    S=405; p=PA('A-lado',1080,1350,[(0,0,1080,1350,'p')])
+    for i,(c,f,n,arq,w) in enumerate(CLI):
+        y=i*450; ft=fonte(arq,wght=w); p.cor(f'campo cliente {i+1}',c,0,y,1080,450); d,cc,b=encaixa(n,ft,944,68,base=y+(212 if i<2 else 192)); p.svg(f'nome cliente {i+1}',P(f,d)); p.tx.append((n,round(cc),b))
+        p.cor(f'etiqueta {i+1}',f,0,y+310,S,140); d,_,b=curva('Lançamento por',STX,40,68,y+393); p.svg(f'lancamento por {i+1}',P(c,d)); p.tx.append(('Lançamento por',40,[round(v,1) for v in b])); d,b,c_=nomeA(400,S+48,y+380); p.svg(f'assinatura {i+1}',P(f,d)); p.tx.append(('O Estrategista',round(c_),[round(v,1) for v in b]))
+    return p.grava()
 def corpo_para(txt,ft,W,track=0.0): return encaixa(txt,ft,W,0,base=0,track=track)[1]
 def feliz():
     S=427; p=PA('A-feliz2027',1080,1350,[(0,0,S,1350,'n'),(S,0,1080-S,1350,'p')]); d,c,b=encaixa('2027',LC,944,68,topo=66,track=0.004); p.d2('2027',lambda k:P(k,d)); p.tx.append(('2027',round(c),b))
     p.g1('base',S-687,438,1380); p.t2('texto',['Feliz ano novo.','Que o seu nome','só assine o que','tem plano.'],STX,39,696,622,49); p.sig(696,866,316); return p.grava()
 def autoridade():
     S=405; p=PA('A-autoridade',1080,1350,[(0,0,S,1350,'n'),(S,0,1080-S,1350,'p')]); L=['Quem comanda','o seu lançamento','tem nome e rosto.']; c=corpo_para(L[2],LC,944,-0.006)
-    p.t2('titulo',L,LC,c,65,156,c*1.02,-0.006); p.g1('aut',0,438,1080); y=560; p.t2('nome',['Bruno Israel','Gonçalves'],STX,40,67,y,48); p.t2('cargo',['Estrategista','de lançamento'],STX,40,67,y+118,48); return p.grava()
+    p.t2('titulo',L,LC,c,65,156,c*1.02,-0.006); p.g1('aut',0,438,1080); y=560; p.t2('nome',['Bruno Israel','Gonçalves'],STX,40,67,y,48); p.t2('cargo',['Estrategista','de lançamento'],STX,40,67,y+118,48); p.sig(68,896,296); return p.grava()
 def capa():
     S=918; p=PA('A-capa',1080,1350,[(0,0,S,1350,'n'),(S,0,1080-S,1350,'p')]); h=1560; w=round(h*2220/3000); p.g2('torre-g',S-w//2,30,w,'torre'); c=corpo_para('Lançamento',LC,506,-0.006)
     p.t2('titulo',['Lançamento','é xadrez.','A maioria','joga dama.'],LC,c,65,150,c*1.10,-0.006); p.sig(68,1264); return p.grava()
 def miolo():
-    S=270; p=PA('A-miolo',1080,1350,[(0,0,S,1350,'p'),(S,0,1080-S,1350,'n')]); d,c,b=encaixa('1',LC,262,139,topo=68); p.d2('numeral',lambda k:P(k,d)); p.tx.append(('1',round(c),b))
+    S=270; p=PA('A-miolo',1080,1350,[(0,0,S,1350,'p'),(S,0,1080-S,1350,'n')]); d,c,b=encaixa('1',LC,262,139,topo=68); p.d2('numeral',lambda k:P(k,d)); p.tx.append(('1',round(c),b)); w,q=caixa('torre-i'); p.g2('torre-i',1012-q[2],round(b[3])-q[3],w,'torre')
     p.t2('titulo',['Abertura'],LC,150,318,884,0,-0.006); p.t2('texto',['Antes de desenhar a oferta,','eu ouço quem comprou','e quem não comprou.'],STX,46,327,968,62); p.sig(676,1264); return p.grava()
 def frase():
     S=S_FRASE; p=PA('A-frase',1080,1350,[(0,0,S,1350,'n'),(S,0,1080-S,1350,'p')]); L=['Você atende.','Eu desenho','e comando','o seu','lançamento.']; c=min(corpo_para(l,LC,936,-0.006) for l in L)
-    p.t2('titulo',L,LC,c,66,208,c*0.92,-0.006); p.sig(676,1264); return p.grava()
+    p.t2('titulo',L,LC,c,66,208,c*0.92,-0.006); w,q=caixa('torre-f'); p.g2('torre-f',68-q[0],1294-q[3],w,'torre'); p.sig(676,1264); return p.grava()
 def olhos():
     p=PA('A-olhar',1080,1350,[(0,0,540,760,'n'),(540,0,540,760,'p'),(0,760,540,590,'p'),(540,760,540,590,'n')]); p.g1('olhos',0,0,1080,'olhar')
     c=corpo_para('quem não comprou.',LC,944,-0.006); p.t2('titulo',['Eu começo','ouvindo','quem não comprou.'],LC,c,64,888,c*0.93,-0.006); p.sig(676,1264); return p.grava()
@@ -58,7 +70,7 @@ def divisao():
     p.t2('lista seu',['O conteúdo','A oferta','O preço'],LC,82,67,470,112,-0.004); p.t2('lista meu',['A pesquisa','A equipe','Os números','O plano B'],LC,82,x2,470,112,-0.004); p.sig(676,1264); return p.grava()
 def recusas():
     b=270; p=PA('A-recusas',1080,1350,[(0,i*b,1080,b,'n' if i%2==0 else 'p') for i in range(5)]); c=corpo_para('O que eu não assino.',LC,944,-0.006); p.t2('titulo',['O que eu não assino.'],LC,c,66,174,0,-0.006)
-    for i,l in enumerate([['Lançamento com a venda','em dez dias.'],['Campanha sem ouvir','quem compra.'],['Promessa de','sete dígitos.']]): p.t2(f'recusa {i+1}',l,LC,86,67,b*(i+1)+117,100,-0.004)
+    for i,l in enumerate([['Lançamento com a venda','em dez dias.'],['Campanha sem ouvir','quem compra.'],['Promessa de','faturamento.']]): p.t2(f'recusa {i+1}',l,LC,86,67,b*(i+1)+117,100,-0.004)
     p.sig(676,1264); return p.grava()
 def reel():
     p=PA('A-reel',1080,1350,[(0,0,1080,540,'p'),(0,540,1080,810,'n')]); p.g1('explica',112,384,1340); c=corpo_para('O dia que mais vende',LC,944,-0.006); p.t2('titulo',['O dia que mais vende','não é a abertura.'],LC,c,65,168,c*0.96,-0.006); p.sig(68,478); return p.grava()
@@ -87,4 +99,4 @@ def cliente():
         y=405+i*124; p.svg(f'linha {i+1}',f'<rect x="68" y="{y+122}" width="944" height="2" fill="{PET}"/>'); p.t2(f'numero {i+1}',[n],LC,64,68,y+86,0); p.t2(f'lance {i+1}',[l],LC,64,144,y+86,0,-0.004); p.t2(f'descricao {i+1}',[t],STX,38,560,y+84,0)
     p.svg('linha da cliente',f'<rect x="68" y="1244" width="400" height="3" fill="{PET}"/>'); p.t2('aprova',['Aprova conteúdo,','oferta e preço'],STX,32,68,1090,40); p.t2('assina cliente',['Seu nome'],STX,32,68,1284,0); p.t2('comanda',['Responde pelo','comando'],STX,32,676,1090,40); p.sig(676,1226,336); return p.grava()
 if __name__=='__main__':
-    F=sys.argv[1:] or ['feliz','autoridade','capa','miolo','frase','olhos','divisao','recusas','reel','roque','avatar','story','marca','cliente']; render(*[globals()[f]().nome for f in F])
+    F=sys.argv[1:] or ['feliz','autoridade','capa','miolo','frase','olhos','divisao','recusas','reel','roque','avatar','story','marca','cliente','lado']; render(*[globals()[f]().nome for f in F])

@@ -1,8 +1,8 @@
 """Copia as pecas finais, fontes e codigo para o repositorio."""
 import shutil,os,glob
 B='/tmp/claude-0/s/342089934394/scratchpad/build/'; D='/home/user/Disparo-/identidade-2027/'
-O={'A':('A-gravura',['marca','feliz2027','capa','autoridade','frase','olhar','recusas','roque','divisao','reel','miolo','cliente','avatar','story','perfil']),
-   'B':('B-notacao',['marca','feliz2027','capa','autoridade','frase','comentada','retrato','roque','peca','miolo','cliente','avatar','story','perfil']),
+O={'A':('A-gravura',['marca','feliz2027','capa','autoridade','frase','olhar','recusas','roque','divisao','reel','miolo','cliente','avatar','story','perfil','lado']),
+   'B':('B-notacao',['marca','feliz2027','capa','autoridade','frase','comentada','retrato','roque','peca','miolo','cliente','avatar','story','perfil','lado']),
    'C':('C-viga',['marca','feliz2027','capa','autoridade','frase','divisao','peca','roque','reel','miolo','cliente','avatar','story','perfil'])}
 for m,(p,L) in O.items():
     for f in glob.glob(D+p+'/*.png'): os.remove(f)

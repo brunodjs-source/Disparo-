@@ -36,7 +36,7 @@ def retrato():
     p=PB('B-retrato',1080,1350); c=cfit('O dia que mais vende',944); p.tit('titulo',['O dia que mais vende','não é a abertura.'],c,64,150,c*1.02); w,h=Image.open('gr/mt-pensa.png').size; W=1420; p.img('retrato meio-tom','gr/mt-pensa.png',-196,1350-round(h*W/w)+96,W); return p.sig(base=376).grava()
 def comentada():
     p=PB('B-comentada',1080,1350,PAP); c=cfit('Partida comentada',944); p.tit('titulo',['Partida comentada'],c,64,152,0)
-    R=[(['Vender na primeira','semana, sem aquecer'],'?','Erro'),(['Prometer','sete dígitos'],'??','Erro grave'),(['Ouvir quem','não comprou'],'!','Bom lance'),(['Plano B escrito','antes de começar'],'!!','Lance brilhante')]; y0=236; hh=229
+    R=[(['Vender na primeira','semana, sem aquecer'],'?','Erro'),(['Prometer','faturamento'],'??','Erro grave'),(['Ouvir quem','não comprou'],'!','Bom lance'),(['Plano B escrito','antes de começar'],'!!','Lance brilhante')]; y0=236; hh=229
     for i,(l,q,e) in enumerate(R):
         y=y0+i*hh; p.cor(f'casa {i+1}',AMA if i%2==0 else PAP,0,y,1080,hh) if i%2==0 else None; p.txt(f'lance {i+1}',l,B7,58,66,y+101,66,TINTA,-0.012); p.sin(f'sinal {i+1}',q,1012,y+30,112,dir=True)
         w=curva(e,STX,38,0,0)[2][2]; p.txt(f'veredito {i+1}',[e],STX,38,1012-w,y+192,0,TINTA)
@@ -45,15 +45,23 @@ def roque():
     p=PB('B-roque',1080,1350,PAP); d,c,b=encaixa('O-O',B9,944,68,topo=62,track=-0.03); p.cor('casa amarela',AMA,0,594,1080,756); p.svg('roque',P(TINTA,d)); p.tx.append(('O-O',round(c),b))
     p.txt('nota',['O-O é o roque: o lance que protege','o rei e põe a torre em jogo.'],STX,52,67,b[3]+74,60,TINTA); c2=cfit('A torre joga',944)*0.90; p.tit('titulo',['Seu nome','é o rei.','A torre joga','por ele.'],c2,62,746,c2*0.95); return p.sig().grava()
 def peca():
-    p=PB('B-peca',1080,1350); p.tit('titulo',['A peça','que lança,','não a peça','que assiste.'],120,62,164,120); p.img('homem meio-tom','gr/mt-busto.png',0,560,1080); p.txt('nome',['Bruno Israel','Gonçalves'],STX,42,67,640,50,TINTA); p.txt('cargo',['Estrategista','de lançamento'],STX,42,67,764,50,TINTA); return p.grava()
+    p=PB('B-peca',1080,1350); p.tit('titulo',['A peça','que lança,','não a peça','que assiste.'],120,62,164,120); p.img('homem meio-tom','gr/mt-busto.png',0,560,1080); p.txt('nome',['Bruno Israel','Gonçalves'],STX,42,67,640,50,TINTA); p.txt('cargo',['Estrategista','de lançamento'],STX,42,67,764,50,TINTA); return p.sig(base=940).grava()
 def miolo():
     p=PB('B-miolo',1080,1350); d,c,b=encaixa('1.',B9,430,68,topo=68); d,cc,b=encaixa('1',B9,300,68,topo=68); p.svg('numeral',P(TINTA,d)+f'<rect x="{b[2]+26}" y="{b[3]-96}" width="96" height="96" fill="{TINTA}"/>'); p.tx.append(('1.',round(cc),b)); p.sin('sinal','!',1012,68,b[3]-68,dir=True)
     p.tit('titulo',['Abertura'],150,62,b[3]+250,0); p.txt('texto',['Antes de desenhar a oferta,','eu ouço quem comprou','e quem não comprou.'],STX,56,66,b[3]+352,70,TINTA); return p.sig().grava()
 def avatar():
-    p=PB('B-avatar',1080,1080); A=720; p.sin('torre','!',540-RX*A/2,180,A); return p.grava()
+    p=PB('B-avatar',1080,1080); A=880; L=RX*A; p.svg('torre',P(TINTA,excl(540-L/2,(1080-A)/2,A,L,fresta=0.25))); return p.grava()   # fresta maior: a miniatura do perfil tem 40 px
 def story():
     p=PB('B-story',1080,1920); L=232; W=944-L-54; d1,c,b1=encaixa('20',B9,W,68,topo=300,track=-0.02); d2,c2,b2=encaixa('27',B9,W,68,topo=b1[3]+46,track=-0.02); p.svg('2027',P(TINTA,d1)+P(TINTA,d2)); p.svg('exclamacao torre',P(TINTA,excl(1012-L,300,b2[3]-300,L,'b'))); p.tx+= [('20',round(c),b1),('27',round(c2),b2)]
     p.txt('texto',['No xadrez, este sinal marca','o lance bem jogado. Feliz ano novo.'],STX,56,66,b2[3]+104,66,TINTA); return p.sig(base=1480,corpo=46).grava()
+def lado():
+    """a marca do cliente na frente, na cor e na letra dela. embaixo, a assinatura"""
+    from a import CLI
+    p=PB('B-lado',1080,1350,PAP)
+    for i,(c,f,n,arq,w) in enumerate(CLI):
+        y=i*450; ft=fonte(arq,wght=w); p.cor(f'campo cliente {i+1}',c,0,y,1080,450); d,cc,b=encaixa(n,ft,944,68,base=y+(212 if i<2 else 192)); p.svg(f'nome cliente {i+1}',P(f,d)); p.tx.append((n,round(cc),b))
+        d,_,b=curva('Lançamento por',STX,42,67,y+382); p.svg(f'lancamento por {i+1}',P(f,d)); p.tx.append(('Lançamento por',42,[round(v,1) for v in b])); x=b[2]+30; d,b=nomeB(56,x,y+382); p.svg(f'assinatura {i+1}',P(f,d)); p.tx.append(('O Estrategista',56,[round(v,1) for v in b]))
+    return p.grava()
 def marca():
     p=PB('B-marca',1080,1350); d,bb=nomeB(100,0,0); c=100*944/(bb[2]-bb[0]); d,bb=nomeB(c,68,330); p.svg('logotipo',P(TINTA,d)); p.tx.append(('O Estrategista',round(c),bb)); p.cor('faixa branca',PAP,0,540,1080,405)
     x=68
@@ -67,4 +75,4 @@ def cliente():
         if q: p.sin(f'sinal {i+1}',q,1012,y+28,106,dir=True)
     return p.sig().grava()
 if __name__=='__main__':
-    F=sys.argv[1:] or ['feliz','capa','autoridade','frase','retrato','comentada','roque','peca','miolo','avatar','story','marca','cliente']; render(*[globals()[f]().nome for f in F])
+    F=sys.argv[1:] or ['feliz','capa','autoridade','frase','retrato','comentada','roque','peca','miolo','avatar','story','marca','cliente','lado']; render(*[globals()[f]().nome for f in F])

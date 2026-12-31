@@ -15,7 +15,7 @@ def fonte(arq,**ax):
         f=TTFont(arq if arq.startswith('/') else F+arq); f=instantiateVariableFont(f,ax) if ax else f; f.save(out)
     f=TTFont(out); hf=hb.Font(hb.Face(open(out,'rb').read())); _c[k]=(f,f.getGlyphSet(),hf,out); return _c[k]
 # ---- distancia minima entre letras, medida no desenho (apertado sem encostar)
-FOLGA={'Lance-Black':0.021,'Lance-Bold':0.018,'inst_LibreCaslonCondensed_wght700':0.014,'inst_STIXTwoText_wght600':0.012}; MEDE=[]; _pf={}
+FOLGA={'inst_Lance-Black':0.021,'inst_Lance-Bold':0.018,'inst_LibreCaslonCondensed_wght700':0.014,'inst_STIXTwoText_wght600':0.012}; MEDE=[]; _pf={}
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 def perfil(ft,n):
     """por faixa de altura, o ponto mais a esquerda e o mais a direita do glifo"""
